@@ -1,0 +1,99 @@
+{
+  "name": "AI Instagram Caption Generator",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://n8n.io/blog/rss/",
+        "options": {}
+      },
+      "id": "bbb48e9c-ab34-480e-bb1b-cf32a64078e3",
+      "name": "RSS Feed Read",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=As a world-class social media strategist specializing in the AI and automation niche, your task is to generate 3 distinct Instagram caption options based on the following article content.\n\n**Article Title:** {{ $json.title }}\n**Article Content Snippet:** {{ $json.contentSnippet }}\n\nYour output must follow these rules:\n1.  **Generate 3 Options:** Create three separate captions, each with a different tone: \n    - **Option 1 (The Expert):** A professional, insightful take.\n    - **Option 2 (The Hook):** A question-based or controversial hook to drive comments.\n    - **Option 3 (The Quick Tip):** A short, actionable tip or quote from the article.\n2.  **Include Emojis:** Strategically place 2-3 relevant emojis in each caption to increase engagement.\n3.  **Suggest Hashtags:** Provide a list of 7-10 relevant, targeted hashtags at the end of your response.\n4.  **Formatting:** Use Markdown for clear separation between the options.\n\n**Example Output Structure:**\n\n**Option 1 (The Expert):**\n[Your professional caption here] 🚀\n\n**Option 2 (The Hook):**\n[Your engaging question here] 🤔\n\n**Option 3 (The Quick Tip):**\n[Your short, punchy tip here] ✨\n\n---\n\n**Hashtags:**\n#hashtag1 #hashtag2 #hashtag3 #hashtag4 #hashtag5 #hashtag6 #hashtag7"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
+      "position": [
+        96,
+        -176
+      ],
+      "id": "d249322f-0917-4c22-a3b5-1a092c3a4f98",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "8mYqrQzmOWxwi1ow",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        -176
+      ],
+      "id": "c815bc20-b443-41d2-8efe-5e31fbb58710",
+      "name": "When clicking ‘Execute workflow’"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "RSS Feed Read": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "RSS Feed Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "01b75c13-409b-4135-9aa5-6f7a554dcc7e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "400440da225267fcba42c3f9649794b955df71a58517c58d1db645d5521ecc4b"
+  },
+  "id": "RNXjMXJZ6YpHSwNC",
+  "tags": []
+}
