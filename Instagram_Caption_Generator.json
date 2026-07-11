@@ -1,0 +1,31 @@
+{
+  "name": "AI Instagram Caption Generator",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://n8n.io/blog/rss/",
+        "options": {}
+      },
+      "id": "bbb48e9c-ab34-480e-bb1b-cf32a64078e3",
+      "name": "RSS Feed Read",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -176,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=As a world-class social media strategist specializing in the AI and automation niche, your task is to generate 3 distinct Instagram caption options based on the following article content.\n\n**Article Title:** {{ $json.title }}\n**Article Content Snippet:** {{ $json.contentSnippet }}\n\nYour output must follow these rules:\n1.  **Generate 3 Options:** Create three separate captions, each with a different tone: \n    - **Option 1 (The Expert):** A professional, insightful take.\n    - **Option 2 (The Hook):** A question-based or controversial hook to drive comments.\n    - **Option 3 (The Quick Tip):** A short,
